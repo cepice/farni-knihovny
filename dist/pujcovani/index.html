@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Online zápis výpůjčky knihy z Farní knihovny. Formulář je vložený přímo na stránce knihovny.">
+  <title>Výpůjčky knih · Farní knihovna</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="pujcovani.css">
+  <script src="pujcovani.js" type="module"></script>
+  <script src="../embed-resize.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#zapis">Přejít k formuláři</a>
+
+  <header class="hero borrow-hero">
+    <div class="hero-wrap">
+      <nav class="site-nav" aria-label="Rychlé odkazy">
+        <a data-embed-link href="../">Katalog</a>
+        <a data-embed-link href="./" aria-current="page">Půjčení knih</a>
+        <a data-embed-link href="../vraceni/">Vrácení knih</a>
+        <a data-librarian-link data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
+        <a data-librarian-link data-intake-link hidden href="../pridat.html">Import knih</a>
+      </nav>
+      <h1>Půjčit si knihu</h1>
+    </div>
+  </header>
+
+  <main class="page borrow-page">
+    <section id="zapis" class="form-shell" aria-labelledby="form-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="form-title">Zápis výpůjčky</h2>
+        <p>Formulář nevyžaduje přihlášení ke Google. Údaje použije knihovník jen k evidenci výpůjčky.</p>
+      </div>
+      <p id="prefill-note" class="prefill-note" hidden>Předvyplněná kniha: <strong id="prefill-title"></strong></p>
+      <iframe
+        id="borrow-form"
+        class="form-frame"
+        title="Formulář zápisu výpůjčky knihy"
+        src="about:blank"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        allowfullscreen
+      ></iframe>
+      <p class="form-fallback">Nenačte se formulář? <a id="form-direct" href="#" target="_blank" rel="noopener noreferrer">Otevřít ho v nové kartě</a>.</p>
+    </section>
+
+    <section class="help-grid" aria-label="Jak půjčení funguje">
+      <div class="how-card">
+        <h2>Jak to funguje</h2>
+        <ol class="steps">
+          <li>Vyber knihu v katalogu. Tlačítko „Půjčit si tuto knihu“ předvyplní její název.</li>
+          <li>Doplň jméno a telefon. Datum půjčení je předvyplněné a můžeš ho změnit.</li>
+          <li>Knihovník dostupnost ověří. Kniha se vrací do 90 dní.</li>
+        </ol>
+        <p class="fine-print">Při vrácení se ozvi knihovníkovi, aby záznam uzavřel. Kontakt slouží jen k evidenci a případné upomínce.</p>
+        <a id="return-link" class="text-link" hidden>Vrátit knihu</a>
+        <a data-embed-link id="catalog-list" class="text-link" href="../?zobrazeni=seznam">Zobrazit seznam všech knih</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Farní knihovna</p>
+      <p>Vytvořeno díky <a href="https://nemamweb.cz" target="_blank" rel="noopener noreferrer">nemamweb.cz</a></p>
+    </div>
+  </footer>
+</body>
+</html>

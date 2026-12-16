@@ -1,0 +1,60 @@
+/* Hallmark · shape: service form · screen: lending intake · genre: editorial · theme: project palette · states: ready, prefilled, fallback, embed, print · v2.0.0
+ * critique: the provider form stays cross-origin; the surrounding page carries the library identity
+ * answered: Google Forms cannot be restyled from the parent page, so the embed is framed and the fallback is explicit
+ */
+
+.skip-link { position:fixed; top:8px; left:8px; z-index:100; padding:8px 16px; color:var(--cream); background:var(--plum); border-radius:8px; transform:translateY(-200%); }
+.skip-link:focus { transform:translateY(0); }
+
+html, body { overflow-x:clip; }
+:where(a, button):focus-visible { outline:3px solid var(--plum); outline-offset:4px; }
+
+.borrow-hero .hero-wrap { min-height:0; display:block; padding-block:24px 40px; }
+.borrow-hero .site-nav { margin-bottom:28px; }
+.borrow-hero h1 { max-width:13ch; font-size:clamp(2.8rem,6vw,5.2rem); line-height:.92; text-wrap:balance; }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:8px 16px; border:1px solid transparent; border-radius:8px; background:var(--plum); color:var(--cream); font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
+.button:hover { background:var(--plum-hover); color:var(--cream); }
+.button:focus-visible, .text-link:focus-visible { outline:3px solid var(--plum); outline-offset:4px; }
+.button:active { transform:translateY(1px); }
+.button:disabled { opacity:.55; cursor:not-allowed; }
+.button-quiet { border-color:var(--line); background:transparent; color:var(--ink); }
+.button-quiet:hover { background:var(--paper); color:var(--ink); }
+
+.borrow-page { max-width:920px; padding-block:32px 52px; }
+.form-shell { padding:clamp(16px,3vw,28px); background:var(--cream); border:0; border-radius:16px; box-shadow:0 18px 60px var(--sticky-shadow); }
+.section-head h2 { margin:0 0 .35em; font-size:clamp(1.8rem,3.4vw,2.5rem); line-height:1.1; text-wrap:balance; }
+.section-head p { max-width:65ch; margin:0; color:var(--muted); line-height:1.5; }
+.prefill-note { margin:16px 0; padding:12px 16px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+.form-frame { display:block; width:100%; min-height:1180px; border:0; border-radius:10px; background:var(--paper); }
+.form-fallback { margin:16px 0 0; color:var(--muted); font-size:.9rem; text-align:center; }
+
+.help-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr); gap:24px; align-items:start; margin-top:28px; }
+.how-card, .qr-panel { min-width:0; padding:clamp(20px,3vw,28px); background:var(--cream); border:1px solid var(--line); border-radius:14px; }
+.how-card h2, .qr-panel h2 { margin:0 0 .6em; font-size:1.6rem; line-height:1.15; text-wrap:balance; overflow-wrap:break-word; }
+.steps { margin:0; padding-left:1.3rem; }
+.steps li { margin:0 0 .7em; line-height:1.55; }
+.fine-print { margin:16px 0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+.text-link { color:var(--plum); font-weight:650; text-underline-offset:.2em; }
+.qr-panel img { display:block; width:min(100%,220px); height:auto; margin:0 auto; }
+.qr-panel p { color:var(--muted); font-size:.9rem; line-height:1.45; text-align:center; }
+.qr-actions { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin-top:16px; }
+
+@media (max-width:680px) {
+  .borrow-hero .hero-wrap { padding-block:16px 32px; }
+  .borrow-hero h1 { font-size:clamp(2.5rem,10vw,3.8rem); }
+  .borrow-page { padding-block:24px 40px; }
+  .form-shell { border-radius:12px; }
+  .form-frame { min-height:1420px; }
+  .help-grid { grid-template-columns:minmax(0,1fr); gap:16px; margin-top:20px; }
+  .qr-panel img { width:min(100%,200px); }
+}
+
+@media print {
+  .borrow-hero { background:transparent; color:var(--ink); border:0; }
+  .borrow-hero .site-nav, .form-shell, .how-card, .site-footer, .qr-actions { display:none!important; }
+  .borrow-hero .hero-wrap, .borrow-page { width:100%; padding:0; }
+  .borrow-page { max-width:none; }
+  .help-grid { display:block; margin:24px 0 0; }
+  .qr-panel { max-width:320px; margin:0 auto; padding:0; background:transparent; border:0; }
+  .qr-panel img { width:280px; }
+}

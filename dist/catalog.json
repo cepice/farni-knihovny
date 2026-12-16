@@ -1,0 +1,73 @@
+{
+  "categories": {
+    "1": "Bible",
+    "2": "Dětské Bible",
+    "3": "O Bibli",
+    "4": "Biblické komentáře",
+    "5": "Církevní Otcové",
+    "6": "Církevní dokumenty",
+    "7": "Křesťanská víra",
+    "8": "Křesťanský život a etika",
+    "9": "Ježíš",
+    "10": "Marie",
+    "11": "Liturgie",
+    "12": "Duchovní život",
+    "13": "O modlitbě",
+    "14": "Lectio Divina",
+    "15": "Rozjímání a duchovní cvičení",
+    "16": "Modlitby",
+    "17": "Zasvěcený život, Komunity",
+    "18": "Čeští a moravští svatí",
+    "19": "Svatí",
+    "20": "Pastorace",
+    "21": "Halík, T.",
+    "22": "Životopisy, Paměti, Svědectví",
+    "23": "Rozhovory",
+    "24": "Myšlenky, Krátké prózy, Humor",
+    "25": "Duchovní literatura pro děti",
+    "26": "Úvahy, Eseje, Fejetony",
+    "27": "Psychologie, Pedagogika",
+    "28": "Volnočasové aktivity, Hry",
+    "29": "Vztahy, Sexualita",
+    "30": "Manželství, Rodina",
+    "31": "Beletrie pro děti",
+    "32": "Beletrie pro dospělé",
+    "33": "Svatá Země",
+    "34": "Obrazové publikace",
+    "35": "Dějiny",
+    "36": "Kultura",
+    "37": "Zdraví, Nemoc"
+  },
+  "books": [
+    {
+      "id": 3,
+      "title": "Ukázková kniha: Bible pro děti",
+      "author": "Novák, Jan",
+      "edition": "1.",
+      "publisher": "Ukázkové nakladatelství",
+      "city": "Praha",
+      "year": "2020",
+      "shelf": "2"
+    },
+    {
+      "id": 4,
+      "title": "Ukázková kniha: Dějiny církve",
+      "author": "Svobodová, Marie",
+      "edition": "2.",
+      "publisher": "Ukázkové nakladatelství",
+      "city": "Brno",
+      "year": "2018",
+      "shelf": "35"
+    },
+    {
+      "id": 5,
+      "title": "Ukázková kniha: Modlitby",
+      "author": "Kolektiv",
+      "edition": "1.",
+      "publisher": "Ukázkové nakladatelství",
+      "city": "Olomouc",
+      "year": "2022",
+      "shelf": "16"
+    }
+  ]
+}

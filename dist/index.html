@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Farní knihovna s tematickými policemi a vyhledáváním knih.">
+  <title>Farní knihovna</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+  <script src="embed-resize.js" defer></script>
+</head>
+<body>
+  <header class="hero catalog-hero">
+    <div class="hero-wrap">
+      <div class="intro">
+        <nav class="site-nav" aria-label="Rychlé odkazy">
+          <a href="#catalog">Katalog</a>
+          <a data-lending-link href="pujcovani/index.html#zapis">Půjčení knih</a>
+          <a data-return-link href="vraceni/">Vrácení knih</a>
+          <a data-librarian-link data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener">Správa výpůjček</a>
+          <a data-librarian-link data-intake-link hidden href="pridat.html">Import knih</a>
+        </nav>
+        <p class="wordmark"><span aria-hidden="true">▥</span> KATALOG KNIH</p>
+        <h1>Farní<br> knihovna</h1>
+        <p class="hero-info" id="counts">Načítám katalog…</p>
+        <p class="hero-hours" id="hero-hours"></p>
+      </div>
+      <div class="display-case" id="featured" aria-label="Výběr z knihovny"></div>
+    </div>
+  </header>
+  <main id="catalog" class="page">
+    <h2>Procházet knihovnu</h2>
+    <div class="search-sticky" id="search-sticky">
+      <form id="search-form" class="search" role="search" aria-label="Katalog knih">
+        <label for="query">Hledat knihy</label>
+        <div class="search-row">
+          <div class="search-box"><span aria-hidden="true">⌕</span><input id="query" name="q" type="search" enterkeyhint="search" placeholder="Název, autor nebo téma" autocomplete="off" aria-describedby="search-hint"></div>
+          <button id="search-submit" type="submit" disabled>Hledat</button>
+        </div>
+        <p id="search-hint" class="search-hint">Zkus „o svatém Františkovi z Assisi“ nebo „podobné jako Silmarillion“.</p>
+      </form>
+    </div>
+    <div class="controls">
+      <div class="filter">
+        <label for="category">Oddělení</label>
+        <select id="category"><option value="">Všechna oddělení</option></select>
+      </div>
+      <div class="filter">
+        <label for="sort">Řazení</label>
+        <select id="sort"><option value="source">Podle katalogu</option><option value="rating">Podle hodnocení</option><option value="title">Podle názvu (A–Z)</option><option value="author">Podle autora</option><option value="year">Od nejnovějších</option><option value="year-asc">Od nejstarších</option></select>
+      </div>
+      <div class="filter">
+        <label for="extras">Dostupné v detailu</label>
+        <select id="extras"><option value="">Všechny knihy</option><option value="free">S e-knihou zdarma</option><option value="rating">S hodnocením</option><option value="cover">Se skutečnou obálkou</option><option value="external">S odkazem Google Books / Goodreads</option></select>
+      </div>
+      <div class="filter">
+        <label for="availability">Dostupnost</label>
+        <select id="availability"><option value="">Všechny knihy</option><option value="free">Jen dostupné</option><option value="borrowed">Vypůjčené</option><option value="lost">Ztracené</option></select>
+      </div>
+    </div>
+    <div class="toolbar">
+      <p id="status" role="status" tabindex="-1"></p>
+      <div class="view-actions">
+        <a data-lending-link id="lending-link" class="text-button" href="pujcovani/index.html#zapis">Půjčit si knihu</a>
+        <a data-librarian-link data-intake-link hidden id="intake-link" class="text-button" href="pridat.html">Přidat knihy</a>
+        <div class="switch" aria-label="Zobrazení">
+          <button id="shelf-view" type="button" aria-pressed="true">▥ <span>Police</span></button>
+          <button id="list-view" type="button" aria-pressed="false">☰ <span>Seznam</span></button>
+        </div>
+      </div>
+    </div>
+    <div id="results"></div>
+    <button class="more" id="more" type="button" hidden>Zobrazit další knihy</button>
+  </main>
+  <dialog aria-labelledby="detail-title" id="detail">
+    <button class="close" id="close" type="button" aria-label="Zavřít detail knihy" autofocus>×</button>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog id="cover-viewer" aria-label="Přední obálka">
+    <button class="close" id="close-cover" type="button" aria-label="Zavřít obálku" autofocus>×</button>
+    <img alt="" referrerpolicy="no-referrer">
+  </dialog>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Farní knihovna</p>
+      <p>Vytvořeno díky <a href="https://nemamweb.cz" target="_blank" rel="noopener">nemamweb.cz</a></p>
+    </div>
+  </footer>
+</body>
+</html>

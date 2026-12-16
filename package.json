@@ -1,0 +1,25 @@
+{
+  "name": "farni-knihovny",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "description": "Farní knihovny: katalog knih, výpůjčky a WordPress plugin pro více knihoven (Cloudflare Worker).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "test": "node scripts/test-isbn.mjs && node scripts/test-ocr.mjs && node scripts/test-ocr-image.mjs && node scripts/test-vision.mjs && node scripts/test-czech-books.mjs && node scripts/test-states.mjs && node scripts/test-intake-auth.mjs && node scripts/test-intake.mjs && node scripts/test-catalog-match.mjs && node scripts/test-lending.mjs && node scripts/test-reminders.mjs",
+    "vendor:zxing": "node scripts/vendor-zxing.mjs",
+    "vendor:intake": "node scripts/vendor-intake.mjs",
+    "intake:import": "node scripts/import-approved.mjs",
+    "fetch:external": "node scripts/fetch-external-records.mjs && node scripts/apply-external-records.mjs"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/ces": "1.0.0",
+    "@zxing/browser": "0.1.5",
+    "@zxing/library": "0.21.3",
+    "tesseract.js": "7.0.0",
+    "wrangler": "^4.167.0"
+  }
+}

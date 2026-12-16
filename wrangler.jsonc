@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Jméno Workeru. Musí být jedinečné v rámci Cloudflare účtu.
+  "name": "farni-knihovny",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-27",
+  "keep_vars": true,
+  "vars": {},
+  "durable_objects": {
+    "bindings": [{ "name": "INTAKE_LOGIN_LIMITER", "class_name": "IntakeLoginRateLimiter" }]
+  },
+  "migrations": [{ "tag": "intake-login-rate-limiter-v1", "new_sqlite_classes": ["IntakeLoginRateLimiter"] }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

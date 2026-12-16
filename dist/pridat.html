@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Rozpoznání knih z fotografií titulní strany nebo hřbetu a kontrola návrhů pro farní knihovnu.">
+  <meta name="robots" content="noindex">
+  <title>Přidat knihy | Farní knihovna</title>
+  <link rel="stylesheet" href="pridat.css">
+  <script src="vendor/zxing-browser.min.js" defer></script>
+  <script src="vendor/tesseract.min.js" defer></script>
+  <script type="module" src="pridat.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Přejít na práci s knihami</a>
+
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 19h16"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2Zm0 13a2 2 0 0 1 2-2h11M8 7h6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.7-1L20 12M4 12l2.2 5a7 7 0 0 0 11.7-1"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span aria-hidden="true">▥</span> Farní knihovna</a>
+      <nav class="site-nav" aria-label="Rychlé odkazy">
+        <a href="index.html#catalog">Katalog</a>
+        <a href="pujcovani/index.html">Půjčení knih</a>
+        <a href="https://docs.google.com/spreadsheets/d/1Vb6gTl7T7_8Kn2syrqhjZyHLuaQwqchR_qAmjixLhPU/edit" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
+        <a href="pridat.html" aria-current="page">Import knih</a>
+        <a href="/api/intake-logout">Odhlásit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <div class="page-heading">
+      <h1>Přidat knihy</h1>
+      <p>Vyfoťte titulní stranu nebo hřbet a zkontrolujte návrh. Do katalogu se knihy dostanou až po schválení a importu.</p>
+    </div>
+
+    <div id="catalog-error" class="notice notice-error" role="alert" hidden>
+      <p>Katalog se nepodařilo načíst, takže nelze kontrolovat duplicity ani vybírat oddělení.</p>
+      <button id="catalog-retry" class="button button-quiet" type="button">Zkusit načíst znovu</button>
+    </div>
+
+    <div class="workbench">
+      <section class="capture-panel" aria-labelledby="capture-title">
+        <div class="section-heading">
+          <h2 id="capture-title">1. Vyfotit</h2>
+          <p>Nejprve zaměřte čárový kód s ISBN. Není-li viditelný, vyfoťte celou obálku, titulní stranu nebo hřbet.</p>
+        </div>
+
+        <div id="camera-frame" class="camera-frame" aria-busy="false">
+          <video id="camera" playsinline muted aria-label="Náhled kamery" hidden></video>
+          <div id="camera-empty" class="camera-empty">
+            <svg class="camera-icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+            <p>Kamera je vypnutá</p>
+            <span>Po zapnutí zaměřte čárový kód s ISBN, nebo celou obálku knihy.</span>
+          </div>
+          <p id="camera-error" class="camera-error" role="alert" hidden></p>
+        </div>
+
+        <div class="capture-actions">
+          <button id="camera-toggle" class="button button-primary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+            <span>Zapnout kameru</span>
+          </button>
+          <button id="camera-stop" class="button button-text" type="button" hidden>Vypnout kameru</button>
+          <button id="photo-button" class="button button-quiet" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            Nahrát fotografie
+          </button>
+          <input id="photo-input" type="file" accept="image/*" multiple hidden>
+        </div>
+        <p class="hint">Nejprve hledá ISBN z čárového kódu. Bez něj zkusí rozpoznat obálku a nakonec přečte text lokálním OCR. Fotografie lze nahrát i hromadně, každá se ale bere jako jedna kniha.</p>
+
+        <form id="isbn-form" class="manual-lookup" novalidate>
+          <label for="isbn-input">ISBN ručně</label>
+          <div class="input-row">
+            <input id="isbn-input" name="isbn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="978-80-000-0000-0" aria-describedby="isbn-help">
+            <button class="button button-quiet" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              Dohledat
+            </button>
+          </div>
+          <p id="isbn-help" class="field-help" aria-live="polite"></p>
+        </form>
+
+        <details class="vision-settings">
+          <summary>Nastavení vizuálního modelu</summary>
+          <label for="vision-token">Přístupový kód</label>
+          <input id="vision-token" type="password" autocomplete="off" spellcheck="false" aria-describedby="vision-token-help vision-status">
+          <p id="vision-token-help" class="field-help">Kód se pamatuje jen v této kartě prohlížeče. Bez nastaveného modelu se použije lokální OCR.</p>
+          <p id="vision-status" class="field-help" role="status">Zjišťuji stav modelu…</p>
+        </details>
+
+        <div class="processing-panel">
+          <div id="scan-result" class="scan-result" role="status" aria-live="polite" hidden>
+            <svg class="icon scan-result-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            <div class="scan-result-body">
+              <strong>Skenování proběhlo</strong>
+              <p id="scan-result-text"></p>
+              <button id="scan-result-link" class="button button-quiet" type="button">Zobrazit návrh</button>
+            </div>
+          </div>
+          <p id="process-status" role="status">Připraveno k focení.</p>
+          <progress id="process-progress" max="100" value="0" aria-label="Průběh zpracování fotografií" hidden></progress>
+        </div>
+
+        <p class="privacy-note"><strong>Průběžná práce:</strong> návrhy a fotografie zůstávají v tomto prohlížeči. Při zapnutém vision modelu se fotografie po dobu rozpoznání pošlou na nakonfigurovaný server. Před smazáním dat prohlížeče si schválené knihy stáhněte.</p>
+      </section>
+
+      <section class="review-panel" aria-labelledby="review-title">
+        <div class="review-head">
+          <div>
+            <h2 id="review-title">2. Zkontrolovat</h2>
+            <p id="save-status" role="status">Načítám uložené návrhy…</p>
+          </div>
+          <button id="export-button" class="button button-primary" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            Stáhnout schválené
+          </button>
+        </div>
+
+        <div class="review-filters" role="group" aria-label="Stav návrhů" aria-controls="proposal-list">
+          <button class="filter-button" type="button" data-filter="review" aria-pressed="true">Ke kontrole <span data-count="review">0</span></button>
+          <button class="filter-button" type="button" data-filter="approved" aria-pressed="false">Schválené <span data-count="approved">0</span></button>
+          <button class="filter-button" type="button" data-filter="rejected" aria-pressed="false">Odmítnuté <span data-count="rejected">0</span></button>
+        </div>
+
+        <div class="bulkbar" role="group" aria-label="Hromadné schválení">
+          <label class="check-label"><input id="select-all" type="checkbox" disabled> Vybrat zobrazené</label>
+          <button id="approve-selected" class="button button-quiet" type="button" disabled>Schválit vybrané</button>
+          <span id="selection-count" class="selection-count"></span>
+        </div>
+
+        <ul id="proposal-list" class="proposal-list" aria-label="Návrhy knih" aria-busy="true"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <svg class="empty-icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+          <h3>Zatím tu nejsou žádné knihy</h3>
+          <p>Zapněte kameru, nahrajte fotografie titulní strany nebo hřbetu, případně zadejte ISBN ručně.</p>
+          <button id="empty-scan" class="button button-quiet" type="button">Přejít k fotografii</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Farní knihovna. Návrhy se nikdy nepřidávají do katalogu automaticky.</p>
+      <p>Vytvořeno díky <a href="https://nemamweb.cz" target="_blank" rel="noopener noreferrer">nemamweb.cz</a></p>
+    </div>
+  </footer>
+
+  <template id="proposal-template">
+    <li class="proposal-item">
+      <article class="proposal">
+        <div class="proposal-select"><input class="item-select" type="checkbox" aria-label="Vybrat knihu"></div>
+        <div class="proposal-photo">
+          <div class="photo-fallback"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>Bez fotografie</span></div>
+        </div>
+        <div class="proposal-content">
+          <div class="proposal-top">
+            <div class="proposal-heading">
+              <h3 class="proposal-title"></h3>
+              <p class="proposal-byline"></p>
+            </div>
+            <span class="state-badge"></span>
+          </div>
+          <p class="lookup-note"></p>
+          <details class="ocr-details" hidden>
+            <summary>Co se přečetlo (OCR)</summary>
+            <pre class="ocr-raw"></pre>
+          </details>
+          <p class="duplicate-note catalog-duplicate" aria-live="polite" hidden><strong></strong><span></span></p>
+          <p class="duplicate-note queue-duplicate" aria-live="polite" hidden><strong></strong><span></span></p>
+          <dl class="proposal-facts">
+            <div><dt>ISBN</dt><dd data-fact="isbn"></dd></div>
+            <div><dt>Nakladatel</dt><dd data-fact="publisher"></dd></div>
+            <div><dt>Rok</dt><dd data-fact="year"></dd></div>
+            <div class="final-shelf" hidden><dt>Oddělení</dt><dd data-fact="shelf"></dd></div>
+            <div><dt>Počet výtisků</dt><dd data-fact="copies"></dd></div>
+          </dl>
+          <details class="edit-details">
+            <summary>Upravit údaje</summary>
+            <div class="edit-grid">
+              <label>Název<input data-field="title" type="text" autocomplete="off"></label>
+              <label>Autor<input data-field="author" type="text" autocomplete="off"></label>
+              <label>Nakladatel<input data-field="publisher" type="text" autocomplete="off"></label>
+              <div class="field-pair">
+                <label>Rok<input data-field="year" type="text" inputmode="numeric" autocomplete="off"></label>
+                <label>Počet<input data-field="copies" type="number" min="1" max="99" step="1"></label>
+              </div>
+              <label>Vydání<input data-field="edition" type="text" autocomplete="off"></label>
+              <label>Místo<input data-field="city" type="text" autocomplete="off"></label>
+              <label>ISBN<input data-field="isbn" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+            </div>
+          </details>
+          <div class="shelf-field">
+            <label>Oddělení<select data-field="shelf"></select></label>
+            <div class="shelf-suggestion" hidden>
+              <p></p>
+              <button class="button button-quiet use-shelf" type="button">Použít návrh</button>
+            </div>
+          </div>
+          <div class="proposal-actions">
+            <button class="button button-primary item-approve" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Schválit</span></button>
+            <button class="button button-quiet item-reject" type="button">Zamítnout</button>
+            <button class="button button-text item-restore" type="button" hidden>Vrátit ke kontrole</button>
+            <button class="button button-text item-relookup" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>Zkusit dohledat znovu</button>
+          </div>
+          <p class="item-error" role="alert" hidden></p>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <noscript><p class="notice notice-error">Pro rozpoznávání knih a schvalování je potřeba zapnout JavaScript.</p></noscript>
+</body>
+</html>

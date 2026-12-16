@@ -1,0 +1,14 @@
+/raw.json
+/dist/catalog.json.lock
+/dist/catalog.json.*.tmp
+/*.tar.gz
+/*.zip
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.cbdb/
+.covers/
+.external/
+.dbk/
+prace/
