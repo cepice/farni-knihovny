@@ -25,6 +25,15 @@ theme: 'sakura',
 
 Palety jsou v [`dist/themes.css`](dist/themes.css). Inspiraci jsem vzal z tradičních japonských barevných kombinací a slovníků barev, konkrétní odstíny jsou vlastní. Barvy se dají snadno upravit nebo přidat další varianta stejnou strukturou proměnných.
 
+## Co potřebujete
+
+- **Vlastní Cloudflare účet** pro svůj Worker. Nestačí účet toho, kdo šablonu spravuje.
+- Google účet pro katalogovou tabulku, tabulku výpůjček a formulář.
+- Node.js 22 nebo novější pro ruční nasazení. Nebo GitHub účet a Cloudflare API token pro nasazení přes GitHub Action.
+- Volitelně WordPress web, kam se vloží katalog.
+
+Cloudflare Workers mají bezplatnou úroveň. Její limity se mohou měnit, aktuální podmínky jsou na cloudflare.com.
+
 ## Rychlé nasazení
 
 1. Klikněte **Use this template** a vytvořte si vlastní repozitář.
