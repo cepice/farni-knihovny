@@ -77,6 +77,10 @@ Google formulář pro zápis výpůjčky nastavte v `config.pujcovna`. Entry ID 
 
 Volitelné samoobslužné vrácení je Apps Script web app z `pujcovani/vraceni.gs`. Jeho adresu vložte do `config.pujcovna.returnUrl`. Upomínky řeší `pujcovani/upominky.gs`. Podrobný postup je v [`pujcovani/README.md`](pujcovani/README.md).
 
+## Vložení do jiného CMS
+
+Plugin není nutný. Katalog jde vložit jako iframe do WordPressu, Joomly, Drupalu, Ghostu, Webflow, Shopify nebo vlastního webu. Návod a skript pro automatickou výšku jsou v [`docs/embed.md`](docs/embed.md) a [`dist/embed-widget.js`](dist/embed-widget.js).
+
 ## WordPress
 
 Plugin je v `wordpress/moje-knihovna`. Nahrajte stejnojmennou složku do `wp-content/plugins`, aktivujte plugin a v **Nastavení → Farní knihovna** zadejte adresu svého Workeru. Na stránku vložte shortcode:
