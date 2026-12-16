@@ -4,6 +4,9 @@ import { averageLuminance, invert, sharpen, stretchContrast, toGrayscale } from 
 import { findExistingEdition, findMatchingEditions, findSimilarEditions, httpsUrl } from './intake-match.js';
 import { matchesCatalogRecord } from './catalog-match.js';
 import { suggestIntakeShelf } from './intake-shelf.js';
+import { config } from './config.js';
+
+document.documentElement.dataset.theme = config.theme || 'slonovina';
 
 const $ = id => document.getElementById(id);
 const DB_NAME = 'farni-knihovna-intake';

@@ -13,6 +13,18 @@ Součástí je WordPress plugin, který vloží katalog na web farnosti přes sh
 - Import knih z fotografie obálky nebo ISBN pro knihovníky.
 - WordPress plugin se shortcodem `[farni_knihovna]` a automatickou výškou iframu.
 
+## Barevné varianty
+
+Výchozí je `slonovina`. Další palety: `sakura`, `matcha`, `indigo`, `terakota` a `les`.
+
+Barvu vyberete v [`dist/config.js`](dist/config.js):
+
+```js
+theme: 'sakura',
+```
+
+Palety jsou v [`dist/themes.css`](dist/themes.css). Inspiraci jsem vzal z tradičních japonských barevných kombinací a slovníků barev, konkrétní odstíny jsou vlastní. Barvy se dají snadno upravit nebo přidat další varianta stejnou strukturou proměnných.
+
 ## Rychlé nasazení
 
 1. Klikněte **Use this template** a vytvořte si vlastní repozitář.

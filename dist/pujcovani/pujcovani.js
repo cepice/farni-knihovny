@@ -1,5 +1,7 @@
 import { config } from '../config.js';
 
+document.documentElement.dataset.theme = config.theme || 'slonovina';
+
 const {
   formUrl: FORM_PATH,
   bookEntry: BOOK_ENTRY,

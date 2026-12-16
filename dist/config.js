@@ -6,6 +6,9 @@ export const config = {
   // Název knihovny. Zobrazuje se v přihlášení knihovníka.
   nazev: 'Moje farní knihovna',
 
+  // Barevná varianta: slonovina (výchozí), sakura, matcha, indigo, terakota, les.
+  theme: 'slonovina',
+
   // Místo a otevírací doba. Zobrazuje se na úvodní stránce.
   misto: 'Fara, Ulice 1, Město',
   oteviraciDoba: 'Každou neděli po mši, přibližně od 9:45 do 10:30, jindy po domluvě.',

@@ -8,14 +8,14 @@ html,body {overflow-x:clip}
 body {margin:0}
 button,input,select {font:inherit}
 button,select {cursor:pointer}
-a {color:#713f31; text-underline-offset:.18em}
-:focus-visible {outline:3px solid #aa664a; outline-offset:4px}
+a {color:var(--link,#713f31); text-underline-offset:.18em}
+:focus-visible {outline:3px solid var(--focus,#aa664a); outline-offset:4px}
 [hidden] {display:none!important}
 .site-nav {display:flex; align-items:center; flex-wrap:wrap; gap:2px 14px; margin:0 0 20px; padding-bottom:14px; border-bottom:1px solid #ffffff1f}
-.site-nav a {color:#efceb8; text-decoration:none; font-size:.82rem; padding:4px 0; border-bottom:1px solid transparent; transition:color .15s ease,border-color .15s ease}
-.site-nav a:hover {color:#fff0db; border-bottom-color:#ad7459}
+.site-nav a {color:var(--nav-link,#efceb8); text-decoration:none; font-size:.82rem; padding:4px 0; border-bottom:1px solid transparent; transition:color .15s ease,border-color .15s ease}
+.site-nav a:hover {color:var(--nav-link-hover,#fff0db); border-bottom-color:var(--nav-underline,#ad7459)}
 .site-nav a:focus-visible {outline-color:var(--rose)}
-.hero {background:radial-gradient(ellipse at 76% 28%,#493332,transparent 70%),#291e1d; color:#fff0db; border-bottom:5px solid #ad7459}
+.hero {background:radial-gradient(ellipse at 76% 28%,var(--hero-glow,#493332),transparent 70%),var(--hero-bg,#291e1d); color:var(--hero-text,#fff0db); border-bottom:5px solid var(--hero-border,#ad7459)}
 .hero-wrap,.page {width:100%; margin:auto; padding-inline:var(--page-gutter)}
 .hero-wrap {min-height:350px; display:grid; grid-template-columns:.86fr 1.14fr; gap:7%; align-items:center; padding-block:32px 44px}
 .intro {min-width:0}
@@ -23,7 +23,7 @@ a {color:#713f31; text-underline-offset:.18em}
 .wordmark span {font-size:1.15rem; margin-right:.4rem; vertical-align:middle}
 h1,h2,h3 {font-family:Georgia,"Times New Roman",serif; font-weight:500}
 h1 {font-size:clamp(3.4rem,7.4vw,6.8rem); line-height:.84; letter-spacing:-.075em; margin:0 0 22px}
-.hero-info {font-size:.95rem; color:#efceb8; margin:0; font-variant-numeric:tabular-nums}
+.hero-info {font-size:.95rem; color:var(--nav-link,#efceb8); margin:0; font-variant-numeric:tabular-nums}
 .hero-hours {max-width:58ch; margin:8px 0 0; color:var(--rose); font-size:.9rem; line-height:1.45}
 .display-case {padding:30px 22px 16px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:clamp(8px,2vw,26px); position:relative; isolation:isolate}
 .display-case::before,.bookshelf::after {content:""; height:17px; background:linear-gradient(#9f684d 0 22%,#6a4131 27%,#40271d 90%); box-shadow:0 10px 19px #28160d66; border-radius:2px}
@@ -57,7 +57,7 @@ input,select {width:100%; min-height:47px; border:1px solid #b9a997; border-radi
 .switch button[aria-pressed="true"] {background:var(--plum); color:#fff8ea}
 .section-title {display:flex; align-items:baseline; justify-content:space-between; gap:9px; margin:0 0 13px}
 .section-title h3 {margin:0; font-size:clamp(1.43rem,3vw,2rem); line-height:1.12}
-.text-button {border:0; background:none; padding:4px 0; color:#783c2c; text-decoration:underline; text-underline-offset:.22em; font-size:.875rem; white-space:nowrap}
+.text-button {border:0; background:none; padding:4px 0; color:var(--link,#783c2c); text-decoration:underline; text-underline-offset:.22em; font-size:.875rem; white-space:nowrap}
 .shelf-section {margin:0 0 31px}
 .bookshelf {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:clamp(10px,2vw,26px); row-gap:23px; padding:16px 20px 0; background:linear-gradient(#e3d6c6,#efe4d4); border-radius:7px 7px 2px 2px}
 .bookshelf::after {grid-column:1/-1; margin:-23px -20px 0; align-self:end; transform:translateY(100%); pointer-events:none}

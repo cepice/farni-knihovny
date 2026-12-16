@@ -6,6 +6,7 @@
  */
 /* Hallmark · waive 28b · video has no poster attribute · camera preview stays empty until permission */
 @import "./pridat-tokens.css";
+@import "./themes.css";
 
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }

@@ -7,6 +7,8 @@ import { extraCovers } from './covers.js';
 import { externalBooks } from './external-books.js';
 import { config } from './config.js';
 
+document.documentElement.dataset.theme = config.theme || 'slonovina';
+
 const $ = id => document.getElementById(id);
 const query = $('query');
 const category = $('category');

@@ -61,6 +61,7 @@ runInNewContext(script.replace(/^import .*$/m, ''), {
     }
   },
   document: {
+    documentElement: { dataset: {} },
     getElementById: id => controls.get(id),
     querySelectorAll: () => [],
   },

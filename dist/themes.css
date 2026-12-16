@@ -1,0 +1,195 @@
+/* Barevné varianty knihovny.
+ * Inspirace: tradiční japonské barevné kombinace a slovníky barev.
+ * Konkrétní palety jsou vlastní, ne kopie žádné publikace.
+ * Výběr: nastavte `theme` v dist/config.js.
+ */
+
+:root[data-theme="sakura"] {
+  --paper: #fbf3f1;
+  --ink: #332226;
+  --muted: #6f5358;
+  --plum: #4a2733;
+  --plum-hover: #633445;
+  --line: #e3c9c6;
+  --rose: #d98f9a;
+  --cream: #fff9f6;
+  --sticky-shadow: #3a202514;
+  --nav-bg: #3b2029;
+  --footer-bg: #f4e4e1;
+  --link: #8a3f4b;
+  --focus: #b55867;
+  --hero-bg: #3b2029;
+  --hero-glow: #633445;
+  --hero-border: #c07a86;
+  --hero-text: #ffeef0;
+  --nav-link: #f2cdd3;
+  --nav-link-hover: #fff2f4;
+  --nav-underline: #c07a86;
+  --color-paper: #fbf3f1;
+  --color-paper-raised: #fffaf8;
+  --color-paper-muted: #f2e1de;
+  --color-ink: #332226;
+  --color-ink-muted: #6f5358;
+  --color-rule: #e3c9c6;
+  --color-field-border: #b98f8f;
+  --color-accent: #8a3f4b;
+  --color-accent-hover: #6f303b;
+  --color-accent-ink: #fff9f6;
+  --color-focus: #b55867;
+  --color-success: #3f6b4a;
+  --color-success-paper: #e8f1e7;
+  --color-error: #9b3a3a;
+  --color-error-paper: #f8e3e1;
+}
+
+:root[data-theme="matcha"] {
+  --paper: #f4f5ec;
+  --ink: #26302a;
+  --muted: #59645a;
+  --plum: #2f4234;
+  --plum-hover: #405947;
+  --line: #cdd4bd;
+  --rose: #c9a37a;
+  --cream: #fbfcf5;
+  --sticky-shadow: #26301e14;
+  --nav-bg: #243127;
+  --footer-bg: #e8ebdd;
+  --link: #486b4c;
+  --focus: #5f8a63;
+  --hero-bg: #243127;
+  --hero-glow: #3e5742;
+  --hero-border: #a98a5f;
+  --hero-text: #f7f4e3;
+  --nav-link: #d9e0c6;
+  --nav-link-hover: #f7f4e3;
+  --nav-underline: #a98a5f;
+  --color-paper: #f4f5ec;
+  --color-paper-raised: #fbfcf5;
+  --color-paper-muted: #e6e9d8;
+  --color-ink: #26302a;
+  --color-ink-muted: #59645a;
+  --color-rule: #cdd4bd;
+  --color-field-border: #94a086;
+  --color-accent: #3f6247;
+  --color-accent-hover: #2f4c36;
+  --color-accent-ink: #f7fbef;
+  --color-focus: #5f8a63;
+  --color-success: #376b45;
+  --color-success-paper: #e2efdf;
+  --color-error: #93433a;
+  --color-error-paper: #f6e3dd;
+}
+
+:root[data-theme="indigo"] {
+  --paper: #eef1f6;
+  --ink: #1f2638;
+  --muted: #525c72;
+  --plum: #26324c;
+  --plum-hover: #354665;
+  --line: #c3cbdb;
+  --rose: #c2a06a;
+  --cream: #f8f9fc;
+  --sticky-shadow: #1a223314;
+  --nav-bg: #1b2438;
+  --footer-bg: #dfe4ee;
+  --link: #3d5582;
+  --focus: #5a74a8;
+  --hero-bg: #1b2438;
+  --hero-glow: #354665;
+  --hero-border: #9b7c4c;
+  --hero-text: #f4f0e2;
+  --nav-link: #d2d9e6;
+  --nav-link-hover: #ffffff;
+  --nav-underline: #9b7c4c;
+  --color-paper: #eef1f6;
+  --color-paper-raised: #f8f9fc;
+  --color-paper-muted: #dfe4ee;
+  --color-ink: #1f2638;
+  --color-ink-muted: #525c72;
+  --color-rule: #c3cbdb;
+  --color-field-border: #8793aa;
+  --color-accent: #324a78;
+  --color-accent-hover: #25385d;
+  --color-accent-ink: #f7f9ff;
+  --color-focus: #5a74a8;
+  --color-success: #356a55;
+  --color-success-paper: #e0eee8;
+  --color-error: #8e3b45;
+  --color-error-paper: #f5e1e4;
+}
+
+:root[data-theme="terakota"] {
+  --paper: #fbf0e7;
+  --ink: #33241f;
+  --muted: #6d5448;
+  --plum: #4a2b22;
+  --plum-hover: #653a2d;
+  --line: #e2c4ad;
+  --rose: #e0a17b;
+  --cream: #fff8f1;
+  --sticky-shadow: #3a241714;
+  --nav-bg: #39231c;
+  --footer-bg: #f3ddcd;
+  --link: #8f4428;
+  --focus: #bf6843;
+  --hero-bg: #39231c;
+  --hero-glow: #653a2d;
+  --hero-border: #c1845c;
+  --hero-text: #fff2e4;
+  --nav-link: #f0cdb4;
+  --nav-link-hover: #fff2e4;
+  --nav-underline: #c1845c;
+  --color-paper: #fbf0e7;
+  --color-paper-raised: #fff8f1;
+  --color-paper-muted: #f3ddcd;
+  --color-ink: #33241f;
+  --color-ink-muted: #6d5448;
+  --color-rule: #e2c4ad;
+  --color-field-border: #b58d72;
+  --color-accent: #9a4f2e;
+  --color-accent-hover: #7d3d22;
+  --color-accent-ink: #fff8f1;
+  --color-focus: #bf6843;
+  --color-success: #4e6b45;
+  --color-success-paper: #e8efe0;
+  --color-error: #9b3a33;
+  --color-error-paper: #f8e1da;
+}
+
+:root[data-theme="les"] {
+  --paper: #eef1ea;
+  --ink: #20291f;
+  --muted: #4f5b4c;
+  --plum: #2c3a2a;
+  --plum-hover: #3d503a;
+  --line: #bfc9b7;
+  --rose: #c8a36b;
+  --cream: #f7f9f3;
+  --sticky-shadow: #1d281b14;
+  --nav-bg: #1e291d;
+  --footer-bg: #dde3d7;
+  --link: #466b43;
+  --focus: #5d8259;
+  --hero-bg: #1e291d;
+  --hero-glow: #3d503a;
+  --hero-border: #9d8150;
+  --hero-text: #f5f0df;
+  --nav-link: #d3ddc9;
+  --nav-link-hover: #f7f4e3;
+  --nav-underline: #9d8150;
+  --color-paper: #eef1ea;
+  --color-paper-raised: #f7f9f3;
+  --color-paper-muted: #dde3d7;
+  --color-ink: #20291f;
+  --color-ink-muted: #4f5b4c;
+  --color-rule: #bfc9b7;
+  --color-field-border: #83917d;
+  --color-accent: #3c5a3a;
+  --color-accent-hover: #2c442b;
+  --color-accent-ink: #f6faf1;
+  --color-focus: #5d8259;
+  --color-success: #316a44;
+  --color-success-paper: #dfeee2;
+  --color-error: #8f3d36;
+  --color-error-paper: #f5e0dc;
+}
