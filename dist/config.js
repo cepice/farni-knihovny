@@ -35,6 +35,8 @@ export const config = {
     bookIdEntry: '',
     // Adresa web app pro samoobslužné vrácení. Prázdné = odkaz se nezobrazí.
     returnUrl: '',
+    // Zobrazit QR kód na stránce půjčování. Vyžaduje qr-zapujcka.svg a .png v dist/pujcovani/.
+    qr: false,
   },
 
   // Entry ID otázky „ID knihy“ v katalogu. Prázdné = neposílá se.

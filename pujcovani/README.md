@@ -24,6 +24,26 @@ jako záloha, QR kód a tlačítko pro tisk taky zůstávají. Odkaz
 V detailu každé knihy je navíc tlačítko **Půjčit si tuto knihu**, které na
 stránce výpůjček předvyplní název knihy do formuláře.
 
+## Samoobslužné vrácení a import papírových zápůjček
+
+Skript [`vraceni.gs`](vraceni.gs) uzavírá výpůjčku bez knihovníka a přenáší stav do katalogu. Běží v Apps Scriptu připojeném k tabulce výpůjček.
+
+### Instalace
+
+1. Otevři tabulku výpůjček → **Rozšíření → Apps Script** a vlož celý obsah `vraceni.gs`.
+2. Spusť jednou `vrNastavit()`. Doplní sloupce `ID knihy`, `Kód vrácení`, `Způsob vrácení` a hlavičky tabulky stavů.
+3. Spusť `vrVytvoritSpousteni()`. Nastaví trigger `vrZapisPujcku` na **Při odeslání formuláře**.
+4. **Nasadit → Nové nasazení → Web app → Spustit jako: já → Kdo má přístup: Každý**. Adresu `/exec` vlož do `dist/config.js` jako `pujcovna.returnUrl`.
+
+### Import papírových zápůjček
+
+Funkce `vrImportPapirovych()` přenese staré papírové lístky do tabulky:
+
+1. Spusť `vrImportPapirovych()` naprázdno. Vytvoří list **Papírové zápůjčky** s hlavičkami.
+2. Vlož řádky: Jméno a příjmení | Telefon | Název knihy | Datum půjčení | Vráceno dne (nepovinné) | Poznámka.
+3. Spusť `vrImportPapirovych()` znovu. Skript dohledá ID knihy, zapíše výpůjčku i kód vrácení, přidá stav do katalogu a u vrácených položek jen uloží historii.
+4. Ve sloupci **Výsledek importu** zkontroluj nejednoznačné knihy. Opakované spuštění přeskočí už importované řádky; nový import povolíš vymazáním sloupce **Importováno**.
+
 ## Otázky ve formuláři
 
 | Otázka | Povinná | Poznámka |

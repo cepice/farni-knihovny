@@ -8,6 +8,7 @@ const {
   loanDateEntry: LOAN_DATE_ENTRY,
   bookIdEntry: BOOK_ID_ENTRY,
   returnUrl: RETURN_URL,
+  qr: SHOW_QR,
 } = config.pujcovna;
 const params = new URLSearchParams(location.search);
 const isEmbed = params.get('embed') === '1';
@@ -70,4 +71,8 @@ if (RETURN_URL && returnLink) {
   }
 }
 
-document.getElementById('print-qr')?.addEventListener('click', () => window.print());
+const qrPanel = document.getElementById('qr-panel');
+if (qrPanel) {
+  qrPanel.hidden = !SHOW_QR;
+  if (SHOW_QR) document.getElementById('print-qr')?.addEventListener('click', () => window.print());
+}
