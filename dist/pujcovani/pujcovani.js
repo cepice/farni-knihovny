@@ -38,6 +38,8 @@ const qrPanel = document.getElementById('qr-panel');
 if (qrPanel) {
   qrPanel.hidden = !config.pujcovna.qr;
   if (config.pujcovna.qr) {
+    const qrImage = document.getElementById('qr-image');
+    if (qrImage) qrImage.src = 'qr-zapujcka.svg';
     document.getElementById('print-qr')?.addEventListener('click', () => window.print());
   }
 }
