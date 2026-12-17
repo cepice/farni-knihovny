@@ -119,4 +119,4 @@ Neposílejte osobní údaje čtenářů do tohoto repozitáře ani do testů. Po
 
 Kód je pod licencí **AGPL-3.0**. Kdo upravenou verzi nabízí ostatním po síti, musí zpřístupnit i její zdrojový kód. Farnost, která provozuje vlastní kopii pro sebe, nic zveřejňovat nemusí. Plné znění je v [LICENSE](LICENSE).
 
-Konzultace a nasazení: [nemamweb.cz](https://nemamweb.cz).
+Konzultace a nasazení: [nemamweb.cz](https://nemamweb.cz). V případě žádosti o nasazení mě můžete kontaktovat na karel@nemamweb.cz nebo 731 604 133.
