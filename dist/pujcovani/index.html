@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../themes.css">
   <link rel="stylesheet" href="pujcovani.css">
-  <script src="pujcovani.js" type="module"></script>
+  <script type="module" src="pujcovani.js"></script>
+  <script src="../embed-navigation.js" type="module"></script>
   <script src="../embed-resize.js" defer></script>
 </head>
 <body>
@@ -20,8 +21,8 @@
         <a data-embed-link href="../">Katalog</a>
         <a data-embed-link href="./" aria-current="page">Půjčení knih</a>
         <a data-embed-link href="../vraceni/">Vrácení knih</a>
-        <a data-librarian-link data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
-        <a data-librarian-link data-intake-link hidden href="../pridat.html">Import knih</a>
+        <a data-librarian-link data-staff-section="vypujcky" data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
+        <a data-librarian-link data-staff-section="import" hidden href="../pridat.html">Import knih</a>
       </nav>
       <h1>Půjčit si knihu</h1>
     </div>

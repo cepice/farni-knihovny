@@ -5,9 +5,8 @@ import { freeEbooks } from './free-ebooks.js';
 import { cbdbBooks } from './cbdb.js';
 import { extraCovers } from './covers.js';
 import { externalBooks } from './external-books.js';
+import { lendingFormUrl } from './pujcovani/form-url.js';
 import { config } from './config.js';
-
-document.documentElement.dataset.theme = config.theme || 'slonovina';
 
 const $ = id => document.getElementById(id);
 const query = $('query');
@@ -68,25 +67,7 @@ let discover;
 const bookStates = new Map();
 const bookTitles = new Map();
 const titleCounts = new Map();
-for (const link of document.querySelectorAll('[data-config-link]')) {
-  if (link.dataset.configLink === 'spravaVypujcek') link.href = config.spravaVypujcekUrl || '#';
-}
-if ($('hero-hours')) $('hero-hours').textContent = [config.misto, config.oteviraciDoba].filter(Boolean).join(' ');
 const isEmbed = new URLSearchParams(location.search).get('embed') === '1';
-document.body.classList.toggle('embed', isEmbed);
-for (const link of document.querySelectorAll('[data-librarian-link]')) link.hidden = false;
-if (isEmbed) {
-  for (const link of document.querySelectorAll('[data-lending-link]')) setBorrowLink(link);
-  for (const link of document.querySelectorAll('[data-return-link]')) {
-    const url = new URL(link.href);
-    url.searchParams.set('embed', '1');
-    link.href = url.href;
-  }
-  for (const link of document.querySelectorAll('[data-librarian-link]')) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-}
 if (new URLSearchParams(location.search).get('zobrazeni') === 'seznam') mode = 'list';
 
 const stickySearch = $('search-sticky');
@@ -343,15 +324,26 @@ function catalogLink(book, slug) {
 }
 
 function setBorrowLink(link, book) {
-  const url = new URL('pujcovani/index.html', location.href);
-  if (book) url.searchParams.set('kniha', tidyTitle(book.title));
-  if (book && config.knihaIdEntry) url.searchParams.set('bookId', String(book.id));
+  const url = new URL('pujcovani/', location.href);
+  const title = tidyTitle(book.title);
+  url.searchParams.set('kniha', title);
+  if (config.knihaIdEntry) url.searchParams.set('bookId', String(book.id));
+  if (isEmbed) url.searchParams.set('embed', '1');
   url.hash = 'zapis';
   link.href = url.href;
-  if (isEmbed) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
+  if (!isEmbed || window.parent === window) return;
+
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey) return;
+    const formUrl = lendingFormUrl(title, new Date(), book.id);
+    if (!formUrl) return;
+    event.preventDefault();
+    $('loan-frame').src = formUrl.href;
+    formUrl.searchParams.delete('embedded');
+    $('loan-direct').href = formUrl.href;
+    openDialog($('loan-dialog'), link);
+  });
 }
 
 function csfdLink(book) {
@@ -466,8 +458,7 @@ function showDetail(book, trigger) {
   if (state !== 'lost') {
     const borrow = node('a','borrow-button', state ? 'Domluvit výpůjčku' : 'Půjčit si tuto knihu');
     setBorrowLink(borrow, book);
-    const formNote = isEmbed ? 'Formulář s předvyplněným názvem knihy se otevře v nové kartě.'
-      : 'Formulář se otevře s předvyplněným názvem knihy.';
+    const formNote = 'Formulář se otevře s předvyplněným názvem knihy.';
     const nextStep = state ? 'Knihovník ověří, jestli je kniha volná.'
       : 'Stačí doplnit jméno a telefon. Kniha se půjčuje na 30 dní.';
     borrowSection.append(borrow, node('p','detail-note', formNote + ' ' + nextStep));
@@ -725,6 +716,8 @@ $('more').addEventListener('click', () => {
 });
 $('close').addEventListener('click', () => detail.close());
 $('close-cover').addEventListener('click', () => $('cover-viewer').close());
+$('close-loan').addEventListener('click', () => $('loan-dialog').close());
+$('loan-dialog').addEventListener('close', () => $('loan-frame').removeAttribute('src'));
 detail.addEventListener('click', event => { if (event.target === detail) detail.close(); });
 
 async function start() {

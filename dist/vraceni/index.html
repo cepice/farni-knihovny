@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../themes.css">
   <link rel="stylesheet" href="../pujcovani/pujcovani.css">
-  <script src="vraceni.js" type="module"></script>
+  <script src="../embed-navigation.js" type="module"></script>
   <script src="../embed-resize.js" defer></script>
 </head>
 <body>
@@ -20,6 +20,8 @@
         <a data-embed-link href="../">Katalog</a>
         <a data-embed-link href="../pujcovani/#zapis">Půjčení knih</a>
         <a data-embed-link href="./" aria-current="page">Vrácení knih</a>
+        <a data-librarian-link data-staff-section="vypujcky" data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
+        <a data-librarian-link data-staff-section="import" hidden href="../pridat.html">Import knih</a>
       </nav>
       <h1>Vrácení knih</h1>
     </div>
@@ -32,7 +34,7 @@
         <p>Ve Velké Bystřici můžete knihy vrátit v neděli po mši, přibližně od 9:45 do 10:30, nebo jindy po domluvě. Výpůjční lhůta je 90 dní.</p>
       </div>
       <p class="fine-print">Knihu předejte knihovníkovi, který vrácení zapíše do evidence.</p>
-      <a class="text-link" id="librarian-sheet" href="#" target="_blank" rel="noopener noreferrer">Zapsat vrácení (pro knihovníky)</a>
+      <a class="text-link" data-staff-section="vypujcky" data-config-link="spravaVypujcek" href="#" target="_blank" rel="noopener noreferrer">Zapsat vrácení (pro knihovníky)</a>
     </section>
   </main>
 

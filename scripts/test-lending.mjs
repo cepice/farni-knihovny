@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { lendingFormUrl } from '../dist/pujcovani/form-url.js';
+import { config } from '../dist/config.js';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const catalog = await read('../dist/index.html');
@@ -8,60 +10,51 @@ const page = await read('../dist/pujcovani/index.html');
 const returnPage = await read('../dist/vraceni/index.html');
 const script = await read('../dist/pujcovani/pujcovani.js');
 const app = await read('../dist/app.js');
+const navigation = await read('../dist/embed-navigation.js');
+const staff = await read('../dist/sprava/index.html');
 const plugin = await read('../wordpress/moje-knihovna/moje-knihovna.php');
-const configSource = await read('../dist/config.js');
+
+config.pujcovna = {
+  formUrl: 'https://docs.google.com/forms/d/e/test/viewform',
+  bookEntry: 'entry.461936690',
+  loanDateEntry: 'entry.1326796988',
+  bookIdEntry: '',
+  returnUrl: '',
+  qr: false,
+};
 
 assert.match(page, /class="site-nav" aria-label="Rychlé odkazy"/);
 assert.match(page, /href="\.\/" aria-current="page">Půjčení knih<\/a>/);
 assert.match(page, /id="borrow-form"/);
 assert.match(page, /id="zapis" class="form-shell"/);
-assert.match(page, /id="borrow-form"/);
-assert.match(page, /id="form-direct"/);
 assert.match(page, /src="about:blank"/);
-assert.match(page, /data-librarian-link data-intake-link hidden[^>]*>Import knih/);
+assert.match(page, /id="form-direct"/);
+assert.match(page, /id="print-qr"/);
+assert.match(page, /data-librarian-link data-staff-section="import" hidden[^>]*>Import knih/);
 assert.match(page, /data-embed-link[^>]*>Zobrazit seznam všech knih/);
-assert.match(catalog, /data-return-link href="vraceni\/">Vrácení knih/);
+assert.match(catalog, /data-embed-link href="vraceni\/">Vrácení knih/);
 assert.match(page, /data-embed-link href="\.\.\/vraceni\/">Vrácení knih/);
 assert.match(returnPage, /aria-current="page">Vrácení knih/);
-assert.match(returnPage, /Zapsat vrácení \(pro knihovníky\)/);
+assert.match(returnPage, /data-librarian-link data-staff-section="vypujcky"[^>]*hidden[^>]*>Správa výpůjček/);
+assert.match(returnPage, /data-librarian-link data-staff-section="import" hidden[^>]*>Import knih/);
+assert.match(returnPage, /data-staff-section="vypujcky"[^>]*>Zapsat vrácení \(pro knihovníky\)/);
 
-assert.match(script, /searchParams\.set\('embedded', 'true'\)/);
-assert.match(configSource, /bookEntry:/);
-assert.match(configSource, /loanDateEntry:/);
-assert.match(script, /import \{ config \} from '\.\.\/config\.js'/);
-assert.match(script, /bookIdEntry: BOOK_ID_ENTRY/);
 assert.match(script, /getElementById\('prefill-title'\)\.textContent = book/);
-assert.match(script, /querySelectorAll\('\[data-librarian-link\]'\)/);
-assert.doesNotMatch(script, /link\.target = '_top'/);
-assert.match(script, /link\.target = '_blank'/);
 assert.doesNotMatch(script, /innerHTML/);
+assert.match(script, /lendingFormUrl\(book, new Date\(\), bookId\)/);
 
 // In the evening UTC, the next day may already have started at the library.
 const controls = new Map([
-  ['borrow-form', {}], ['form-direct', {}], ['prefill-note', {}], ['prefill-title', {}],
-  ['print-qr', { addEventListener() {} }],
-  ['return-link', {}],
+  ['borrow-form', {}], ['form-direct', { parentElement: {} }], ['prefill-note', {}], ['prefill-title', {}],
+  ['print-qr', { addEventListener() {} }], ['return-link', {}],
 ]);
-runInNewContext(script.replace(/^import .*$/m, ''), {
-  config: {
-    pujcovna: {
-      formUrl: 'https://docs.google.com/forms/d/e/test/viewform',
-      bookEntry: 'entry.461936690',
-      loanDateEntry: 'entry.1326796988',
-      bookIdEntry: '',
-      returnUrl: '',
-    },
-  },
+runInNewContext(script.replace(/^import .+;\n/gm, ''), {
   URL,
   URLSearchParams,
   location: { search: '?kniha=Silmarillion' },
-  Date: class extends Date {
-    constructor() {
-      super('2026-07-14T22:30:00Z');
-    }
-  },
+  config,
+  lendingFormUrl: (book, date, bookId) => lendingFormUrl(book, new Date('2026-07-14T22:30:00Z'), bookId),
   document: {
-    documentElement: { dataset: {} },
     getElementById: id => controls.get(id),
     querySelectorAll: () => [],
   },
@@ -73,14 +66,37 @@ assert.equal(directForm.searchParams.get('entry.1326796988'), '2026-07-15');
 assert.equal(embeddedForm.searchParams.get('entry.461936690'), 'Silmarillion');
 assert.equal(directForm.searchParams.has('embedded'), false);
 
-assert.match(app, /new URL\('pujcovani\/index\.html', location\.href\)/);
-assert.match(app, /if \(isEmbed\) \{\s*link\.target = '_blank';/);
-assert.match(app, /searchParams\.set\('kniha', tidyTitle\(book\.title\)\)/);
+assert.match(app, /new URL\('pujcovani\/', location\.href\)/);
+assert.match(app, /searchParams\.set\('kniha', title\)/);
 assert.match(app, /url\.hash = 'zapis'/);
 assert.match(app, /setBorrowLink\(borrow, book\)/);
-assert.match(app, /querySelectorAll\('\[data-librarian-link\]'\)/);
-assert.doesNotMatch(app, /link\.target = '_top'/);
-assert.match(app, /link\.target = '_blank'/);
+assert.match(app, /openDialog\(\$\('loan-dialog'\), link\)/);
+assert.match(catalog, /id="loan-frame"/);
+assert.match(staff, /id="vypujcky"/);
+assert.match(staff, /data-config-link="katalogSheet"[^>]*>Otevřít původní tabulkový katalog/);
+assert.match(staff, /data-config-link="spravaVypujcek"[^>]*>Otevřít evidenci v nové kartě/);
+assert.match(staff, /id="import"/);
+
+const publicLink = { href: 'https://worker.test/pujcovani/#zapis', dataset: {}, removeAttribute(name) { delete this[name]; } };
+const staffLink = { href: 'https://worker.test/pridat', target: '_blank', dataset: { staffSection: 'import' }, removeAttribute(name) { delete this[name]; } };
+const returnLink = { href: 'https://docs.google.com/spreadsheets/', target: '_blank', dataset: { staffSection: 'vypujcky' }, removeAttribute(name) { delete this[name]; } };
+runInNewContext(navigation.replace(/^import .+;\n/gm, ''), {
+  URL,
+  URLSearchParams,
+  location: new URL('https://worker.test/?embed=1'),
+  config: { ...config, theme: 'slonovina', spravaVypujcekUrl: 'https://docs.google.com/spreadsheets/d/test/edit', katalogSheetId: 'test' },
+  document: {
+    documentElement: { dataset: {} },
+    getElementById: () => null,
+    body: { classList: { add() {} } },
+    querySelectorAll: selector => selector === '[data-librarian-link]' ? [staffLink] : selector === '[data-config-link]' ? [] : [publicLink, staffLink, returnLink],
+  },
+});
+assert.equal(publicLink.href, 'https://worker.test/pujcovani/?embed=1#zapis');
+assert.equal(staffLink.href, 'https://worker.test/sprava/?embed=1#import');
+assert.equal(staffLink.target, undefined);
+assert.equal(returnLink.href, 'https://worker.test/sprava/?embed=1#vypujcky');
+assert.equal(returnLink.target, undefined);
 assert.doesNotMatch(app, /BORROW_FORM_URL|BORROW_BOOK_ENTRY/);
 assert.match(plugin, /\ballow-forms\b/);
 assert.match(plugin, /allow-top-navigation-by-user-activation/);

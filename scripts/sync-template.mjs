@@ -3,7 +3,7 @@
 //
 // Použití: node scripts/sync-template.mjs <cesta-k-šabloně>
 
-import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,6 +34,9 @@ const skip = new Set([
 
 // Soubory mimo hlavní složky, které se mají přenést.
 const extra = [path.join('docs', 'embed.md'), path.join('.github', 'workflows', 'deploy.yml')];
+
+// Soubory, které už v šabloně být nemají.
+const obsolete = ['dist/vraceni/vraceni.js'];
 
 async function walk(dir) {
   const out = [];
@@ -79,6 +82,10 @@ for (const folder of folders) {
 const changed = [];
 for (const relative of [...files].sort()) {
   if (await copyFile(relative)) changed.push(relative);
+}
+
+for (const relative of obsolete) {
+  await rm(path.join(target, relative), { force: true });
 }
 
 if (changed.length) {

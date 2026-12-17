@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="themes.css">
   <script src="app.js" type="module"></script>
+  <script src="embed-navigation.js" type="module"></script>
   <script src="embed-resize.js" defer></script>
 </head>
 <body>
@@ -16,10 +17,10 @@
       <div class="intro">
         <nav class="site-nav" aria-label="Rychlé odkazy">
           <a href="#catalog">Katalog</a>
-          <a data-lending-link href="pujcovani/index.html#zapis">Půjčení knih</a>
-          <a data-return-link href="vraceni/">Vrácení knih</a>
-          <a data-librarian-link data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener">Správa výpůjček</a>
-          <a data-librarian-link data-intake-link hidden href="pridat.html">Import knih</a>
+          <a data-embed-link href="pujcovani/#zapis">Půjčení knih</a>
+          <a data-embed-link href="vraceni/">Vrácení knih</a>
+          <a data-librarian-link data-staff-section="vypujcky" data-config-link="spravaVypujcek" hidden href="#" target="_blank" rel="noopener noreferrer">Správa výpůjček</a>
+          <a data-librarian-link data-staff-section="import" hidden href="pridat.html">Import knih</a>
         </nav>
         <p class="wordmark"><span aria-hidden="true">▥</span> KATALOG KNIH</p>
         <h1>Farní<br> knihovna</h1>
@@ -62,8 +63,8 @@
     <div class="toolbar">
       <p id="status" role="status" tabindex="-1"></p>
       <div class="view-actions">
-        <a data-lending-link id="lending-link" class="text-button" href="pujcovani/index.html#zapis">Půjčit si knihu</a>
-        <a data-librarian-link data-intake-link hidden id="intake-link" class="text-button" href="pridat.html">Přidat knihy</a>
+        <a data-embed-link id="lending-link" class="text-button" href="pujcovani/#zapis">Půjčit si knihu</a>
+        <a data-librarian-link data-staff-section="import" hidden id="intake-link" class="text-button" href="pridat.html">Přidat knihy</a>
         <div class="switch" aria-label="Zobrazení">
           <button id="shelf-view" type="button" aria-pressed="true">▥ <span>Police</span></button>
           <button id="list-view" type="button" aria-pressed="false">☰ <span>Seznam</span></button>
@@ -80,6 +81,12 @@
   <dialog id="cover-viewer" aria-label="Přední obálka">
     <button class="close" id="close-cover" type="button" aria-label="Zavřít obálku" autofocus>×</button>
     <img alt="" referrerpolicy="no-referrer">
+  </dialog>
+  <dialog id="loan-dialog" aria-labelledby="loan-title">
+    <button class="close" id="close-loan" type="button" aria-label="Zavřít výpůjčku">×</button>
+    <h2 id="loan-title">Zápis výpůjčky</h2>
+    <iframe id="loan-frame" title="Formulář zápisu výpůjčky knihy" referrerpolicy="no-referrer"></iframe>
+    <a id="loan-direct" target="_blank" rel="noopener noreferrer">Otevřít formulář Google v nové kartě</a>
   </dialog>
   <footer class="site-footer">
     <div class="footer-inner">
