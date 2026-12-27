@@ -30,3 +30,41 @@ assert.ok(Object.entries(externalBooks).every(([key, entry]) =>
   typeof entry.source === 'string' && entry.source && /^https:\/\//.test(entry.url) && key.split('|').length === 3),
   'externí odkazy musí mít zdroj, HTTPS adresu a platný klíč');
 console.log('Párování katalogu: názvy, díly a záložní obálky ověřeny.');
+
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// Každý scénář zapisuje pouze do vlastní dočasné kopie katalogu.
+const fixture = await mkdtemp(join(tmpdir(), 'catalog-isbn-'));
+try {
+  const book = { title: 'Test', author: 'Jan Test', year: '2001', isbn: '9780306406157' };
+  const key = 'Test|Jan Test|2001';
+  const cases = [
+    ['9780140328721', false, false],
+    ['9780140328721', true, true],
+    ['0306406152', false, true],
+    ['', false, true],
+  ];
+  for (const [index, [isbn, approved, expectCover]] of cases.entries()) {
+    const dir = join(fixture, String(index));
+    const save = (file, data) => writeFile(join(dir, file), JSON.stringify(data));
+    await mkdir(join(dir, '.cbdb', 'covers'), { recursive: true });
+    await save('package.json', { type: 'module' });
+    for (const file of ['scripts/apply-cbdb.mjs', 'dist/catalog-match.js', 'dist/discovery.js', 'dist/isbn.js']) {
+      await cp(new URL('../' + file, import.meta.url), join(dir, file));
+    }
+    await writeFile(join(dir, 'dist/cbdb.js'), 'export const cbdbBooks = {};');
+    await save('dist/catalog.json', { books: [book] });
+    await save('.cbdb/results.json', { entries: { [key]: { ...book, isbn, id: 1, cover: 'sample.jpg', rating: 81, sameYear: true } } });
+    await save('.cbdb/approvals.json', { approved: approved ? [key] : [] });
+    await save('.cbdb/covers/vision.json', { 1: { verdict: 'match', seenTitle: book.title } });
+    await import(pathToFileURL(join(dir, 'scripts/apply-cbdb.mjs')).href);
+    const output = await readFile(join(dir, 'dist/cbdb.js'), 'utf8');
+    assert.equal(output.includes('sample.jpg'), expectCover);
+    assert.ok(output.includes('rating: 81'));
+  }
+} finally {
+  await rm(fixture, { recursive: true, force: true });
+}
