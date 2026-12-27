@@ -6,12 +6,13 @@
 //   .cbdb/approvals.json     – ruční schválení { approved: ["klíč", ...], rejected: ["klíč", ...] }
 //
 // Obálka se použije jen tam, kde ji schválil člověk, nebo kde ji potvrdila vizuální
-// kontrola a zároveň jde o stejné vydání (stejný rok). Hodnocení se použije vždy,
+// kontrola a platná ISBN si neodporují. Hodnocení se použije vždy,
 // když ho ČBDB uvádí – u něj stačí shoda názvu a autora.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { normalizeIsbn } from '../dist/isbn.js';
 import { matchesCatalogRecord } from '../dist/catalog-match.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,13 +49,15 @@ for (const [key, entry] of entries) {
   if (!book || !matchesCatalogRecord(book, entry)) { stats.skipped++; continue; }
   const seen = vision[entry.id];
   const humanYes = approved.has(key);
-  const visionOk = seen?.verdict === 'match' && seen.seenTitle && matchesCatalogRecord(book, {
+  const catalogIsbn = normalizeIsbn(book.isbn);
+  const candidateIsbn = normalizeIsbn(entry.isbn);
+  const differentIsbn = catalogIsbn && candidateIsbn && catalogIsbn !== candidateIsbn;
+  const visionOk = !differentIsbn && seen?.verdict === 'match' && seen.seenTitle && matchesCatalogRecord(book, {
     ...entry,
     title: seen.seenTitle,
     author: seen.seenAuthor || entry.author,
   });
-  // Obálku pouštíme i z jiného vydání téhož titulu: vizuální kontrola potvrdila,
-  // že jde o stejnou knihu, a detail ji tak označí (sameYear: false).
+  // Rozdílná platná ISBN vyžadují ruční schválení obálky. Hodnocení patří dílu.
   const coverOk = humanYes || visionOk;
   const ratingOk = entry.rating > 0;
   if (previous && String(previous.id) !== String(entry.id) && !(coverOk && entry.sameYear && !previous.sameYear)) {
